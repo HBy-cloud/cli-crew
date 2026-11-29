@@ -110,7 +110,7 @@ agy는 `~/.gemini/config/skills.json`의 `entries` 목록에 `{"path": "<복제 
 | 메인 CLI | 호출 방법 | 검증 상태 |
 | --- | --- | --- |
 | Claude Code | `/cli-crew <목표>` | 대화형·헤드리스 세션에서 검증 |
-| Codex | `$cli-crew <목표>` | 메인으로 스킬을 따름. 대화형이나 네트워크가 허용된 환경에서 쓰세요. 기본 `codex exec` 샌드박스 안에서 띄운 워커는 제공업체에 연결하지 못하므로 `crew run`은 exit 3으로 멈추고 `crew detect`는 경고합니다 |
+| Codex | `$cli-crew <목표>` | 메인으로 스킬을 따름. 샌드박스가 네트워크를 막으면 Codex가 `CODEX_SANDBOX_NETWORK_DISABLED=1`을 설정하므로 `crew run`은 exit 3으로 멈추고 `crew detect`는 경고합니다. workspace-write 모드에서는 `-c sandbox_workspace_write.network_access=true`(`codex exec -s workspace-write`에서 가드를 통과하고 시험용 워커가 시작됨) 또는 `~/.codex/config.toml`의 `[sandbox_workspace_write]`에 `network_access = true`로 네트워크를 허용하세요. 대화형 세션도 막힐 수 있습니다(2026-11-27 확인, 권한 상승 명령 포함) |
 | Antigravity (`agy`) | 요청에 `cli-crew`를 포함 | 스킬 로드는 검증. 메인으로는 대화형에서 쓰세요. 헤드리스 `agy --print`는 crew에 필요한 셸 명령을 거부합니다. 병렬 실행은 agy 자체 백그라운드 실행을 쓰세요. agy는 명령이 끝나면 `crew run --detach`로 띄운 실행도 종료합니다 |
 
 예: `/cli-crew CSV 내보내기 버그를 고치고, 수정한 내용은 다른 모델에게 리뷰받아 줘.`

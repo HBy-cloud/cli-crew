@@ -110,7 +110,7 @@ The main agent may fix a small bug directly. If an independent check helps, it c
 | Main CLI | How to invoke | Status |
 | --- | --- | --- |
 | Claude Code | `/cli-crew <your goal>` | Verified in interactive and headless sessions |
-| Codex | `$cli-crew <your goal>` | Follows the skill as main. Run it interactively or with network access: inside the default `codex exec` sandbox, workers it launches cannot reach their providers, so `crew run` stops with exit 3 and `crew detect` warns |
+| Codex | `$cli-crew <your goal>` | Follows the skill as main. When its sandbox blocks network, Codex sets `CODEX_SANDBOX_NETWORK_DISABLED=1`, so `crew run` stops with exit 3 and `crew detect` warns. In workspace-write mode, allow network with `-c sandbox_workspace_write.network_access=true` (with `codex exec -s workspace-write` it passed the guard and started a test worker) or `network_access = true` under `[sandbox_workspace_write]` in `~/.codex/config.toml`. Interactive sessions can be blocked too (seen 2026-11-27, even for an escalated command) |
 | Antigravity (`agy`) | Mention `cli-crew` in your request | Skill loading verified. Use it interactively as main: headless `agy --print` denies the shell commands crew needs. For parallel runs use agy's own background mode: it stops `crew run --detach` when the command returns |
 
 Example: `/cli-crew Fix the CSV export bug, then have another model review the change.`

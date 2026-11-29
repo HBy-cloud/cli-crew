@@ -95,8 +95,10 @@ def is_secret_env(name: str) -> bool:
 
 
 SANDBOX_MESSAGE = ("crew is running inside a network-disabled Codex sandbox (CODEX_SANDBOX_NETWORK_DISABLED=1); "
-                   "workers it launches cannot reach their providers. Run the main CLI with network access or "
-                   "interactively, or do the task without workers")
+                   "workers it launches cannot reach their providers. Give the Codex workspace-write sandbox network "
+                   "access (`-c sandbox_workspace_write.network_access=true`, or `network_access = true` under "
+                   "`[sandbox_workspace_write]` in ~/.codex/config.toml) and restart Codex, run crew from a normal "
+                   "terminal, or do the task without workers")
 
 
 def sandbox_network_disabled(env: dict[str, str] | None = None) -> bool:
