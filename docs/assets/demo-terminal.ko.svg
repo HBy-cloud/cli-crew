@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="t"><title id="t">crew: 수정, 리뷰, 수정, 리뷰</title>
+<rect width="960" height="600" rx="12" fill="#0f1d21"/>
+<path d="M0 12a12 12 0 0 1 12-12h936a12 12 0 0 1 12 12v22H0z" fill="#17292e"/>
+<circle cx="20" cy="17" r="5.5" fill="#ff6b5f"/>
+<circle cx="38" cy="17" r="5.5" fill="#ffbd2e"/>
+<circle cx="56" cy="17" r="5.5" fill="#28c940"/>
+<text x="480.0" y="22" fill="#6f8f8a" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="13" text-anchor="middle">crew: 수정, 리뷰, 수정, 리뷰</text>
+<g font-family="Consolas, Menlo, 'Malgun Gothic', monospace" font-size="14" style="white-space:pre">
+<text x="22.0" y="64" fill="#8aa7c9"># 1. claude가 할인 버그를 고침 (쓰기 모드, 허용 파일 하나)</text>
+<text x="22" y="86"><tspan fill="#9ae2c5">$ </tspan><tspan fill="#d6e6e1">crew run --contract .agent-runs/contracts/T-fix-discount.md --with-result</tspan></text>
+<text x="22.0" y="108" fill="#d6e6e1">task T-fix-discount: DONE (agent=claude, mode=write, attempts=1, 7.8s)</text>
+<text x="22.0" y="130" fill="#d6e6e1">boundary violations: 0</text>
+<text x="22.0" y="152" fill="#8aa7c9"># 2. 다른 모델인 codex가 수정을 리뷰</text>
+<text x="22" y="174"><tspan fill="#9ae2c5">$ </tspan><tspan fill="#d6e6e1">crew run --contract .agent-runs/contracts/T-review-fix.md --with-result</tspan></text>
+<text x="22.0" y="196" fill="#d6e6e1">task T-review-fix: DONE (agent=codex, mode=read, attempts=1, 19.6s)</text>
+<text x="22.0" y="218" fill="#ff9a8f" font-weight="700">review verdict: FAIL (2 criteria lines)</text>
+<text x="22" y="240"><tspan fill="#9ae2c5">$ </tspan><tspan fill="#d6e6e1">crew result T-review-fix --raw</tspan></text>
+<text x="22.0" y="262" fill="#d6e6e1">- `apply_discount` matches its docstring for 0-100 percent: unmet. `src/pricing.py:6`</text>
+<text x="38.5" y="284" fill="#d6e6e1">multiplies before dividing, so `apply_discount(1e307, 100)` overflows ... returns `-inf`</text>
+<text x="22.0" y="306" fill="#8aa7c9"># 3. 리뷰어가 찾은 문제를 claude가 다시 고침</text>
+<text x="22" y="328"><tspan fill="#9ae2c5">$ </tspan><tspan fill="#d6e6e1">crew run --contract .agent-runs/contracts/T-fix-overflow.md --with-result</tspan></text>
+<text x="22.0" y="350" fill="#d6e6e1">task T-fix-overflow: DONE (agent=claude, mode=write, attempts=1, 9.3s)</text>
+<text x="22.0" y="372" fill="#d6e6e1">boundary violations: 0</text>
+<text x="22.0" y="394" fill="#8aa7c9"># 4. codex가 다시 리뷰하고, main이 테스트를 돌려 판정을 기록</text>
+<text x="22" y="416"><tspan fill="#9ae2c5">$ </tspan><tspan fill="#d6e6e1">crew run --contract .agent-runs/contracts/T-review-fix-2.md --with-result</tspan></text>
+<text x="22.0" y="438" fill="#d6e6e1">task T-review-fix-2: DONE (agent=codex, mode=read, attempts=1, 21.9s)</text>
+<text x="22.0" y="460" fill="#7ee2a8" font-weight="700">review verdict: PASS (2 criteria lines)</text>
+<text x="22" y="482"><tspan fill="#9ae2c5">$ </tspan><tspan fill="#d6e6e1">py -3 -m unittest</tspan></text>
+<text x="22.0" y="504" fill="#d6e6e1">Ran 2 tests in 0.000s</text>
+<text x="22.0" y="526" fill="#7ee2a8" font-weight="700">OK</text>
+<text x="22" y="548"><tspan fill="#9ae2c5">$ </tspan><tspan fill="#d6e6e1">crew accept T-review-fix-2 --verified "Ran unittest (2 OK) and apply_discount(1e308,50)=5e307, (100,100)=0.0"</tspan></text>
+<text x="22.0" y="570" fill="#7ee2a8" font-weight="700">T-review-fix-2: ACCEPTED</text>
+</g></svg>

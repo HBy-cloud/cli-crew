@@ -5,6 +5,8 @@ from __future__ import annotations
 import fnmatch
 import os
 import re
+import socket
+import urllib.parse
 from pathlib import Path
 
 from crew.common import home_dir, is_drive_root, read_text, real, same_path
@@ -95,15 +97,36 @@ def is_secret_env(name: str) -> bool:
 
 
 SANDBOX_MESSAGE = ("crew is running inside a network-disabled Codex sandbox (CODEX_SANDBOX_NETWORK_DISABLED=1); "
-                   "workers it launches cannot reach their providers. Give the Codex workspace-write sandbox network "
-                   "access (`-c sandbox_workspace_write.network_access=true`, or `network_access = true` under "
-                   "`[sandbox_workspace_write]` in ~/.codex/config.toml) and restart Codex, run crew from a normal "
-                   "terminal, or do the task without workers")
+                   "workers it launches cannot reach their providers. Run `crew run` outside the sandbox: the Codex "
+                   "main requests escalated permissions for that command and the user approves it (Codex can "
+                   "remember the approval for `crew` commands). Otherwise run crew from a normal terminal, or do "
+                   "the task without workers. Do not switch Codex to a bypass sandbox mode")
 
 
 def sandbox_network_disabled(env: dict[str, str] | None = None) -> bool:
-    """True inside a codex sandbox without network (set for child processes; verified on codex 0.172.0)."""
-    return (env if env is not None else os.environ).get("CODEX_SANDBOX_NETWORK_DISABLED") == "1"
+    """True when crew runs in a Codex sandbox whose network is really blocked.
+
+    Codex 0.172.0 sets the marker for escalated (unsandboxed) commands too. On Windows its sandbox blocks network
+    only through a dead loopback proxy (HTTPS_PROXY=http://127.0.0.1:9), so require that proxy to refuse connections.
+    """
+    env = env if env is not None else os.environ
+    if env.get("CODEX_SANDBOX_NETWORK_DISABLED") != "1":
+        return False
+    if os.name != "nt":
+        return True  # shortcut: macOS/Linux sandboxes block in the kernel; escalated commands there are untested
+    proxies = [env.get(k) or env.get(k.lower()) for k in ("HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY")]
+    return any(_dead_loopback_proxy(p) for p in proxies if p)
+
+
+def _dead_loopback_proxy(url: str) -> bool:
+    parts = urllib.parse.urlsplit(url if "://" in url else "http://" + url)
+    if parts.hostname not in ("127.0.0.1", "localhost", "::1"):
+        return False
+    try:
+        socket.create_connection((parts.hostname, parts.port or 80), timeout=1).close()
+    except (OSError, ValueError):  # ValueError: invalid port, which workers cannot use either
+        return True
+    return False
 
 
 def worker_env(agent: str, base: dict[str, str], passthrough: list[str] | None = None) -> tuple[dict[str, str], list[str]]:

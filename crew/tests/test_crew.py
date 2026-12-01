@@ -6,6 +6,7 @@ import io
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -634,12 +635,24 @@ class RunTests(Base):
 
     def test_network_disabled_codex_sandbox_is_a_guard(self):
         os.environ["CODEX_SANDBOX_NETWORK_DISABLED"] = "1"
+        os.environ["HTTPS_PROXY"] = "http://127.0.0.1:9"  # what the Windows Codex sandbox sets; nothing listens
         code, out, err = crew("run", "--contract", str(self.contract()))
         self.assertEqual(code, 3)
         self.assertIn("network-disabled Codex sandbox", out + err)
         self.assertIsNone(self.runs.load_state("T-1"))
         code, out, _ = crew("detect", "--json")
         self.assertTrue(json.loads(out)["sandbox_network_disabled"])
+
+    @unittest.skipUnless(os.name == "nt", "the dead-proxy check applies on Windows only")
+    def test_codex_marker_without_dead_proxy_is_not_blocked(self):
+        from crew.safety import sandbox_network_disabled
+        marker = {"CODEX_SANDBOX_NETWORK_DISABLED": "1"}
+        self.assertFalse(sandbox_network_disabled(marker))  # escalated Codex command: marker, no proxy
+        with socket.create_server(("127.0.0.1", 0)) as live:
+            port = live.getsockname()[1]
+            self.assertFalse(sandbox_network_disabled({**marker, "https_proxy": f"http://127.0.0.1:{port}"}))
+        self.assertTrue(sandbox_network_disabled({**marker, "HTTP_PROXY": "127.0.0.1:9"}))
+        self.assertFalse(sandbox_network_disabled({"HTTPS_PROXY": "http://127.0.0.1:9"}))
 
     def test_usage_limit_no_retry(self):
         code, s = self.run_task("usage_limit", retries=1)

@@ -1,6 +1,6 @@
 ---
 name: cli-crew
-description: Coordinate multi-step coding, investigation, and review work across codex, agy, claude, and cursor with crew. Use GitHub Copilot CLI for explicitly selected single-file edits. Set up missing project instructions when the user asks for onboarding or invokes this skill by name. Use for project onboarding or when a goal benefits from independent investigation, bounded implementation, or a second review, even when the user names no worker. Main plans the steps, chooses between doing the work itself, its own subagents, and crew workers, verifies results, and finishes the requested task.
+description: Coordinate multi-step coding, investigation, and review work across codex, agy, claude, and cursor with crew. Use GitHub Copilot CLI for explicitly selected single-file edits. Set up missing project instructions when the user asks for onboarding or invokes this skill by name. Use for project onboarding or when a goal benefits from independent investigation, bounded implementation, or a second review, even when the user names no worker. Main plans the steps, chooses between doing the work itself, its own subagents, and crew workers, verifies results, and finishes the requested task. Always use it when the user's message starts with `c-` (short name for this skill).
 ---
 
 # cli-crew
@@ -16,7 +16,7 @@ If `AGENT_ROLE=WORKER` is set, you are a worker: do NOT use this skill or delega
 Follow existing project instructions. Before choosing workers or doing even a small task yourself, identify the
 project root and read the applicable project, ancestor and target-specific instructions; respect restrictions.
 Create missing instructions only when setup is requested: the user asks for setup or onboarding, or invoked this
-skill by name (for example `/cli-crew` or `$cli-crew`) with a request that permits edits. Then create the guide
+skill by name (for example `/cli-crew`, `$cli-crew` or a leading `c-`) with a request that permits edits. Then create the guide
 first, following `references/setup.md`. If you loaded this skill on your own, or the request is read-only, do not
 create or edit instruction files; continue with the guidance that exists and, if there is none, say so once in the
 final report and offer setup (do not interrupt the task to ask).
@@ -108,11 +108,11 @@ Field rules are in `references/protocol.md`; the ones you decide each time:
 
 ## 4. Run
 - `crew run --contract <file> --with-result` waits for the worker. Up to 5 read tasks in parallel, a write task alone: start each with your CLI's own background mode (preferred), or `crew run ... --detach` only when it has none (some shells, such as interactive agy, stop it when the command returns; check `crew status` in the next call), then `crew wait [IDs] [--any]` (8 min default; exit 10 = still running, wait again; it never stops runs; exit 0 only means finished or its controller is gone, so read each status).
+- `crew run` starts another CLI that needs network and its own home folder, so run it outside your command sandbox: if your CLI sandboxes shell commands (Codex, agy's default sandbox; `crew detect` shows SANDBOX WARNING), request that command through your CLI's own approval (Codex: escalated permissions; agy: non-sandboxed `run_command`) and ask the user once to allow `crew run` permanently. Never switch your CLI to a bypass mode.
 - While a worker runs, **neither you nor your subagents edit project files** (changes would be attributed to it).
 - Exit 3 is a guard; its message names the cause, so act on it. Exit 4: another task is active (`crew status`);
   wait or run sequentially. Exit 5: use a new TASK_ID. Add `--approve-cost` or `--approve-data-sharing` only after the user approves, and never add an approval flag
-  the message did not ask for. `network_blocked`: the worker could not reach its provider (often a sandboxed main); do not retry, tell the user. "REJECTED twice": stop re-delegating and report. agy `PARTIAL` after denied writes: read its report and the
-  boundary result. Never use bypass flags.
+  the message did not ask for. `network_blocked`: the worker could not reach its provider; if `crew run` ran inside your sandbox, run it outside as above, otherwise do not retry and tell the user. "REJECTED twice": stop re-delegating and report. agy `PARTIAL` after denied writes: read its report and the boundary result. Never use bypass flags.
 
 ## 5. Verify (never skip)
 Optional: `crew trace view` opens a live local view (`references/protocol.md`). Follow the verification steps below.

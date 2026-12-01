@@ -1,24 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="312" viewBox="0 0 900 312" role="img" aria-labelledby="title">
-<title id="title">A delegated task in cli-crew</title>
-<rect width="900" height="312" rx="18" fill="#10262b"/>
-<text x="32" y="42" fill="#eff9f1" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="25" font-weight="600">A delegated task in cli-crew</text>
-<rect x="32" y="70" width="252" height="132" rx="12" fill="#1c393e" stroke="#426368"/>
-<text x="50" y="101" fill="#9ae2c5" font-family="Consolas, monospace" font-size="17" font-weight="600">MAIN</text>
-<text x="50" y="143" fill="#ffffff" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600">Define the task</text>
-<text x="50" y="179" fill="#d1e4df" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="17" font-weight="400">Goal + allowed paths</text>
-<path d="M290 135h22m-7 -7 7 7 -7 7" fill="none" stroke="#9ae2c5" stroke-width="2"/>
-<rect x="324" y="70" width="252" height="132" rx="12" fill="#1c393e" stroke="#426368"/>
-<text x="342" y="101" fill="#9ae2c5" font-family="Consolas, monospace" font-size="17" font-weight="600">WORKER</text>
-<text x="342" y="143" fill="#ffffff" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600">Run the contract</text>
-<text x="342" y="179" fill="#d1e4df" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="17" font-weight="400">codex / claude / agy</text>
-<path d="M582 135h22m-7 -7 7 7 -7 7" fill="none" stroke="#9ae2c5" stroke-width="2"/>
-<rect x="616" y="70" width="252" height="132" rx="12" fill="#1c393e" stroke="#426368"/>
-<text x="634" y="101" fill="#9ae2c5" font-family="Consolas, monospace" font-size="17" font-weight="600">MAIN</text>
-<text x="634" y="143" fill="#ffffff" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="24" font-weight="600">Verify the result</text>
-<text x="634" y="179" fill="#d1e4df" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="17" font-weight="400">Accept or reject</text>
-<path d="M32 226h836" stroke="#426368"/>
-<text x="35" y="259" fill="#9ae2c5" font-family="Consolas, monospace" font-size="20" font-weight="600">.agent-runs/</text>
-<text x="35" y="289" fill="#d1e4df" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="17" font-weight="400">Run evidence and verdicts</text>
-<text x="475" y="259" fill="#9ae2c5" font-family="Consolas, monospace" font-size="20" font-weight="600">crew handoff</text>
-<text x="475" y="289" fill="#d1e4df" font-family="Segoe UI, Malgun Gothic, sans-serif" font-size="17" font-weight="400">Draft notes for the next session</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="484" viewBox="0 0 960 484" role="img" aria-labelledby="title"><title id="title">How a delegated step runs</title>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1d21"/><stop offset="1" stop-color="#132c31"/></linearGradient><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d7f86"/></marker></defs>
+<rect width="960" height="484" rx="18" fill="url(#bg)"/>
+<text x="32" y="46" fill="#f2fbf7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700">How a delegated step runs</text>
+<text x="32" y="72" fill="#86a6a0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5">Main stays in charge, crew does the mechanics, and a different model checks the work.</text>
+<rect x="32" y="98" width="200" height="118" rx="12" fill="#17292e" stroke="#2c474d"/>
+<rect x="32" y="98" width="4" height="118" rx="2" fill="#9ae2c5"/>
+<text x="50" y="124" fill="#9ae2c5" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.5">MAIN</text>
+<text x="50" y="150" fill="#f2fbf7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Plan + contract</text>
+<text x="50" y="174" fill="#a9c2bc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5">cplan step, allowed</text>
+<text x="50" y="193" fill="#a9c2bc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5">paths, done-when</text>
+<rect x="264" y="98" width="200" height="118" rx="12" fill="#17292e" stroke="#2c474d"/>
+<rect x="264" y="98" width="4" height="118" rx="2" fill="#8cb8ff"/>
+<text x="282" y="124" fill="#8cb8ff" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.5">CREW</text>
+<text x="282" y="150" fill="#f2fbf7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Launch the worker</text>
+<text x="282" y="174" fill="#a9c2bc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5">restricted mode, timeout,</text>
+<text x="282" y="193" fill="#a9c2bc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5">credential-like env filtered</text>
+<rect x="496" y="98" width="200" height="118" rx="12" fill="#17292e" stroke="#2c474d"/>
+<rect x="496" y="98" width="4" height="118" rx="2" fill="#ffc978"/>
+<text x="514" y="124" fill="#ffc978" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.5">WORKER</text>
+<text x="514" y="150" fill="#f2fbf7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Do the task</text>
+<text x="514" y="174" fill="#a9c2bc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5">codex · claude · agy</text>
+<text x="514" y="193" fill="#a9c2bc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5">cursor · copilot</text>
+<rect x="728" y="98" width="200" height="118" rx="12" fill="#17292e" stroke="#2c474d"/>
+<rect x="728" y="98" width="4" height="118" rx="2" fill="#8cb8ff"/>
+<text x="746" y="124" fill="#8cb8ff" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.5">CREW</text>
+<text x="746" y="150" fill="#f2fbf7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Check the run</text>
+<text x="746" y="174" fill="#a9c2bc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5">file boundary, subagents,</text>
+<text x="746" y="193" fill="#a9c2bc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5">run status</text>
+<path d="M236 157.0L258 157.0" stroke="#5d7f86" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M468 157.0L490 157.0" stroke="#5d7f86" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M700 157.0L722 157.0" stroke="#5d7f86" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="32" y="256" width="664" height="110" rx="12" fill="#17292e" stroke="#2c474d"/>
+<rect x="32" y="256" width="4" height="110" rx="2" fill="#d4a5ff"/>
+<text x="50" y="282" fill="#d4a5ff" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.5">REVIEWER</text>
+<text x="50" y="308" fill="#f2fbf7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Review on a different model</text>
+<text x="50" y="332" fill="#a9c2bc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5">Each deliverable gets a reviewer step, or a recorded reason to skip it.</text>
+<text x="50" y="351" fill="#a9c2bc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5">On FAIL or PARTIAL, main sends the defects back to the author step or fixes them.</text>
+<rect x="728" y="256" width="200" height="110" rx="12" fill="#17292e" stroke="#2c474d"/>
+<rect x="728" y="256" width="4" height="110" rx="2" fill="#9ae2c5"/>
+<text x="746" y="282" fill="#9ae2c5" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.5">MAIN</text>
+<text x="746" y="308" fill="#f2fbf7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Verify + decide</text>
+<text x="746" y="332" fill="#a9c2bc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5">runs the tests itself,</text>
+<text x="746" y="351" fill="#a9c2bc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5">accept or reject</text>
+<path d="M828 220L828 250" stroke="#5d7f86" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M724 311L700 311" stroke="#5d7f86" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M132 252L132 224" stroke="#5d7f86" stroke-width="2" fill="none" stroke-dasharray="5 5" marker-end="url(#a)"/>
+<text x="142" y="241.0" fill="#d4a5ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5">defects</text>
+<path d="M32 396H928" stroke="#2c474d"/>
+<text x="32" y="426" fill="#9ae2c5" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700">.agent-runs/</text>
+<text x="32" y="450" fill="#a9c2bc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5">contracts, logs, results, verdicts</text>
+<text x="336" y="426" fill="#9ae2c5" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700">Crew Runs</text>
+<text x="336" y="450" fill="#a9c2bc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5">live local view of every run</text>
+<text x="640" y="426" fill="#9ae2c5" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700">crew handoff</text>
+<text x="640" y="450" fill="#a9c2bc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5">notes for the next session or CLI</text>
 </svg>

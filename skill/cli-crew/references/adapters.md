@@ -51,12 +51,13 @@ Copilot chooses the model with Auto unless you name one. The 30 AI-credit sessio
 - Main runs shell commands, tests, and builds. The Codex adapter selects a filesystem sandbox and the worker
   prompt assigns file tools. A Windows smoke test observed `CreateProcessAsUserW` denied, which is specific
   to that environment. agy print mode auto-denied commands in testing, and Claude's `--restricted` mode omits shell access.
-- Codex as main: when its sandbox blocks network, Codex sets `CODEX_SANDBOX_NETWORK_DISABLED=1` for the commands it
-  runs, and `crew run` stops with exit 3 before starting a worker. `codex exec -s workspace-write -c
-  sandbox_workspace_write.network_access=true` passed the guard and started a fake worker (2026-11-27, codex
-  0.172.0; a real worker's provider connection was not tested). The setting applies to workspace-write mode only. An interactive
-  Codex session set it on 2026-11-27, even for an escalated command; the same setting in `~/.codex/config.toml`
-  (`[sandbox_workspace_write]`, `network_access = true`) is untested there. Do not switch to a bypass sandbox mode.
+- Codex as main: on Windows the Codex sandbox blocks network by pointing `HTTPS_PROXY`/`HTTP_PROXY` at a dead
+  loopback port (`http://127.0.0.1:9`, codex 0.172.0), and it sets `CODEX_SANDBOX_NETWORK_DISABLED=1` even for
+  escalated commands. `crew run` stops with exit 3 before starting a worker only when the marker is set and that
+  proxy refuses connections (on macOS/Linux, the marker alone). The sandbox also limits writes to the worker CLIs'
+  home folders, so `crew run` belongs outside it (SKILL.md §4: request escalated permissions, the user approves).
+  Do not switch to a bypass sandbox mode. On 2026-12-01 `-c sandbox_workspace_write.network_access=true` did not remove the dead proxy under
+  `codex sandbox`, and with `codex exec` the shell failed to start (`CreateProcessAsUserW` denied).
 - Exit code 0 does not mean success. agy prints `jetski: no output produced ... auto-denied` with exit 0.
 - `--add-dir` grants write access in codex/claude write modes, so crew forbids it in write mode.
 - agy writes outside cwd under the default config. Crew passes per-session `--settings` with `allowNonWorkspaceAccess: false` `write_file` allow rules for the contract's write paths or handoff file, and absolute `write_file` deny rules for every existing entry beside those paths (on 1.5.15, 1.5.17 and 1.5.18 allow rules alone did not stop `write_file` or `edit_file` from changing other workspace files; deny rules stop both, and deny beats allow). Outside writes and changes under the denied entries (including new files there) were denied in testing. New files elsewhere in the workspace (for example its root or a write folder) can still be created. An event marked DONE is not proof either way; rely on the snapshot check. In Git projects the snapshot skips ignored files except those with secret-like names.
